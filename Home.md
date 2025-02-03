@@ -1,1 +1,4 @@
-Welcome to the apicls wiki!
+## Available API's
+
+- [Signup API](Signup-API)
+- [Login API](Login-API)
