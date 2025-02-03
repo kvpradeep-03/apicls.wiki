@@ -19,8 +19,8 @@ POST /auth/signup
 There are three types of responses.
 | Status code | Description |
 | -------- | ------- |
-| 200 | Signup success and verification email sent. |
-| 400 | Bad request Format or Not all attributes are available. |
+| 200 | Signup success and verification email sent |
+| 400 | Bad request Format or Not all attributes are available |
 | 409 | User already exist |
 
 #### Example
