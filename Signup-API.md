@@ -1,6 +1,6 @@
 ### Request Prefix
 ```
-https://apicls.zeal.wtf/api/
+https://apicls.selfmade.lol/api/
 ```
 
 ### Request
