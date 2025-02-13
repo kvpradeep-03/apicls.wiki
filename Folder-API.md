@@ -81,7 +81,7 @@ Status Code | Description
     "error": "Bad request"
 }
 ```
-## Get all notes
+## Get all notes in folder
 
 ### Request
 ```
@@ -142,6 +142,44 @@ There are 3 types of responses.
     "error": "Bad request"
 }
 ```
+## Rename Folder
+
+###Request
+```
+post /Folder/rename
+Authorization: Bearer <your_access_token>
+```
+
+### Form Data
+Attribute | Description
+-- | --
+id | need to provide the id of particular folder
+name | give a new name for the particular folder
+
+###Response
+There are 3 types of responses.
+
+Status Code | Description
+-- | --
+200 | User can modify the existing data.
+403 | unauthorized user.
+400 | Bad Request Format .
+
+#### Response Examples
+##### 200 OK
+```
+{
+    "message": "Success"
+}
+```
+
+##### 400
+```
+{
+    "error": "Bad request"
+}
+```
+
 
 ## Delete note
 
@@ -180,37 +218,4 @@ There are 3 types of responses.
 }
 ```
 
-## list
-
-### Request
-```
-GET /folder/get
-Authorization: Bearer <your_access_token>
-```
-#### Form Data
-
-| Attribute | Description |
-|-----------|-------------|
-| `id` | need to provide the id of particular folder |
-| `Token` | Need to provide the token generated during login |
-
-### Response
-
-There are 3 types of responses.
-
-| Status Code | Description |
-|-------------|-------------|
-| 200 | User can modify the existing data. |
-| 403 | unauthorized user. |
-| 400 | Bad Request Format . |
-
-#### Examples
-##### 200 OK
-
-#### Form Data
-
-| Attribute | Description |
-|-----------|-------------|
-| `Token` | Need to provide the token which generated during the login |
-| `Name` | Need to provide the name of the folder. |
 
