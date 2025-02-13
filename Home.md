@@ -1,3 +1,11 @@
-## Available API's
+## Base URL
+```
+https://api1.selfmade.ninja/api
+```
 
-- [Authentication API](Authentication-API)
+## Available APIs
+
+* [Authentication API](Authentication-API)
+* [Folders API](Folders-API)
+* [Notes API](Notes-API)
+* [Get Current User API](get-Current-User-API)
