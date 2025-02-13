@@ -1,0 +1,140 @@
+## Signup API
+### Request Prefix
+```
+https://apicls.selfmade.lol/api/
+```
+
+### Request
+```
+POST /auth/signup
+```
+### Form Data
+
+| Attribute | Description |
+| -------- | ------- |
+| `Username` | Any username without space and must be alpha numeric. some symbols are allowed |
+| `Email` | Email id of user to which verification is sent. Must be valid one |
+| `Password` | Any password greater than 8 characters |
+
+### Response
+There are three types of responses.
+| Status code | Description |
+| -------- | ------- |
+| 200 | Signup success and verification email sent |
+| 400 | Bad request Format or Not all attributes are available |
+| 409 | User already exist |
+
+#### Response Examples
+##### 200 Ok
+```
+{
+    "message": "Signup success",
+    "userid": 10
+}
+```
+##### 400 Bad Request
+```
+{
+    "error": "Bad request"
+}
+```
+##### 409 Conflict
+```
+{
+    "error": "User already exists"
+}
+```
+## Login API
+### Request
+```
+POST /auth/login
+```
+### Form Data
+| Attribute | Description |
+| -------- | ------- |
+| `username` | Can be username or email address of the registered user |
+| `password` | Password provided by the user |
+
+### Response
+There are three types of responses.
+| Status code | Description |
+| -------- | ------- |
+| 200 | Login Ok, `token` should be retuned in response |
+| 400 | Bad request format or not all attributes are provided. |
+| 406 | Something is wrong check response for error message |
+### Note
+To all the subsequent requests that perform CURD on Notes and Folder, you should pass the `access_token` over your header like the following
+```
+Authorization: Bearer <access_token>
+```
+##### Example:
+```
+Authorization: Bearer a.3f8f961077b54e0e76251dafd678qw34af00adf7d4418b2524bc2334fb1938f1
+```
+#### Response Examples
+##### 200 Ok
+```
+{
+    "message": "Login success",
+    "token": "342a1a3479dd29f0086a511f759ce29c24042e363d88fa6230c10e2178d3f478"
+}
+```
+##### 400 Bad Request
+```
+{
+    "error": "Bad request"
+}
+```
+##### 406 Conflict
+```
+{
+    "error": "Password mismatch"
+}
+```
+
+## Refresh Access API
+### Request
+```
+POST /auth/refresh
+```
+### Form Data
+| Attribute | Description |
+| -------- | ------- |
+| refresh_token | \<refresh_token_acquired_during_login\> |
+### Response
+There are three types of responses.
+| Status code | Description |
+| -------- | ------- |
+| 200 | Refresh access is successful, `token` should be returned in response. |
+| 400 | Bad request format or not all attributes are provided. |
+| 406 | Something is wrong. Check response for error message. |
+## Note
+To check if an `access_token` is valid, you can use [Get Current User API](https://git.selfmade.ninja/sibidharan/api-development-course-apr-2021/-/wikis/Get-Current-User-API).
+#### Response Examples
+##### 200
+```
+{
+    "message": "Refresh success",
+    "tokens": {
+        "access_token": "a.8ef9af14a9faac0dce6f4b0c7ae4ce59f9c4e636474c39327f566f85892fdf36",
+        "valid_for": 7000,
+        "refresh_token": "d.0276f61e6ebb8e4e0b026f1ab1618467",
+        "reference_token": "r.530894e2a2325fd9288c9daf1410d905017d36b95a79d2f0c1967af7d193ef93",
+        "type": "api"
+    }
+}
+```
+##### 406
+```
+{
+    "error": "Detailed error message"
+}
+```
+##### 400
+```
+{
+    "error": "Bad request"
+}
+```
+
+
