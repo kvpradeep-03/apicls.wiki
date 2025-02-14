@@ -137,4 +137,43 @@ To check if an `access_token` is valid, you can use [Get Current User API](https
 }
 ```
 
+## Logout API
+### Request
+```
+POST /auth/logout
+```
+### Form Data
+| Attribute | Description |
+| -------- | ------- |
+| `username` | username of logged user |
+| `Bearer Token` | Need to provide the access token as a bearer token which generated during the login |
+
+### Response
+There are three types of responses.
+| Status code | Description |
+| -------- | ------- |
+| 200 | Login Ok, `token` should be retuned in response |
+| 400 | Bad request format or not all attributes are provided. |
+| 406 | Something is wrong check response for error message |
+
+#### Response Examples
+##### 200 Ok
+```
+{
+    "message": "Logout success",
+}
+```
+##### 400 Bad Request
+```
+{
+    "error": "Bad request"
+}
+```
+##### 406 Conflict
+```
+{
+    "error": "Unauthorized"
+}
+```
+
 
