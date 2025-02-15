@@ -1,6 +1,6 @@
 ## Base URL
 ```
-https://api1.selfmade.ninja/api
+https://apicls.selfmade.lol/api
 ```
 
 ## Available APIs
